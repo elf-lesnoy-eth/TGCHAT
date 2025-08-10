@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import RepairScreen from './screens/RepairScreen'
 
 const CONFIG = {
   appName: 'Easy Home',
@@ -106,7 +107,7 @@ export default function App() {
       ) : route === 'language' ? (
         <LanguageScreen t={t} onPick={(l)=>{ setLang(l); backHome() }} back={backHome} />
       ) : (
-        <InnerScreen route={route} back={backHome} t={t} />
+        <InnerScreen route={route} back={backHome} t={t} lang={lang} />
       )}
     </div>
   )
@@ -162,7 +163,7 @@ function HomeScreen({ income, setIncome, go, t }) {
   )
 }
 
-function InnerScreen({ route, back, t }) {
+function InnerScreen({ route, back, t, lang }) {
   const titles = useMemo(() => {
     const tmap = { payouts: t('payouts'), stats: t('stats'), terms: t('terms'), contract: t('contract'), language: t('language') }
     CONFIG.cards.forEach((c) => (tmap[c.id] = c.title.replace(/\n/g, ' ')))
@@ -174,7 +175,11 @@ function InnerScreen({ route, back, t }) {
       <button onClick={back} className="mt-3 mb-4 inline-flex items-center gap-2 text-sm text-white/80">{t('back')}</button>
 
       <div className="text-2xl font-semibold mb-2">{titles[route] || t('section')}</div>
-      <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
+      {route === 'repair' ? (
+        <RepairScreen lang={lang} />
+      ) : (
+        <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
+      )}
     </div>
   )
 }
