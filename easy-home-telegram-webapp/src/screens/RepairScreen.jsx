@@ -4,14 +4,26 @@ function ImageSection({ beforeLabel, afterLabel }) {
   return (
     <div className="grid grid-cols-2 gap-2 my-4">
       <div className="space-y-1">
-        <div className="text-center text-sm">{beforeLabel}</div>
+        <div className="text-center text-sm font-medium italic">{beforeLabel}</div>
         <div className="w-full h-32 bg-white/10 rounded-lg" />
       </div>
       <div className="space-y-1">
-        <div className="text-center text-sm">{afterLabel}</div>
+        <div className="text-center text-sm font-medium italic">{afterLabel}</div>
         <div className="w-full h-32 bg-white/10 rounded-lg" />
       </div>
     </div>
+  )
+}
+
+function InfoCard({ icon, title, color, children }) {
+  return (
+    <section className={`rounded-xl p-4 ${color}`}>
+      <h2 className="flex items-center gap-2 font-bold">
+        <span className="text-xl">{icon}</span>
+        {title}
+      </h2>
+      <div className="mt-1 text-sm italic">{children}</div>
+    </section>
   )
 }
 
@@ -276,42 +288,57 @@ const CONTENT = {
     before: '(было)',
     after: '(стало)',
     receive: 'Пустую квартиру, без стен, без ванной комнаты, без мебели, без потолка и пола, без управляющей компании, без возможности покрытия ипотеки арендным платежом, без вещей первой необходимости для жизни, без стейджинга. Просто пустую коробку.',
-    stagingTitle: 'Что включает в себя \nСТЕЙДЖИНГ ⬇️',
+    stagingTitle: 'Что включает в себя \nСТЕЙДЖИНГ',
+    stagingIcon: '⬇️',
     deliver: 'Готовый бизнес в недвижимости с управляющей компанией, которая найдет клиентов, сдаст квартиру, будет следить за своевременной оплатой всех коммунальных услуг, с мебелью, с ванной, со стенами потолками и полом, с стейджингом, со всем нужным для того, что бы вы получили готовый бизнес в недвижимости за которым следят и который находится под контролем.',
     prices: '23 000$ Студия\n26 000$ 1+1 Двушка\n29 000$ 1+2 Трешка',
     order: 'Заказать',
-    receiveTitle: 'Мы получаем 🤝',
-    doTitle: 'Мы делаем 🙌',
-    deliverTitle: 'Мы отдаем 🤲',
+    receiveTitle: 'Мы получаем',
+    receiveIcon: '🤝',
+    doTitle: 'Мы делаем',
+    doIcon: '🙌',
+    deliverTitle: 'Мы отдаем',
+    deliverIcon: '🤲',
     pricesTitle: 'цены',
+    pricesIcon: '💰',
   },
   en: {
     title: 'Turn an empty apartment in Tbilisi \ninto a profitable business 💸',
     before: '(before)',
     after: '(after)',
     receive: 'An empty apartment, without walls, without a bathroom, without furniture, without ceiling and floor, without a management company, without the possibility to cover the mortgage with rent, without essentials for living, without staging. Just an empty box.',
-    stagingTitle: 'What staging includes ⬇️',
+    stagingTitle: 'What staging includes',
+    stagingIcon: '⬇️',
     deliver: 'A ready-made real estate business with a management company that will find clients, rent out the apartment, monitor timely payment of all utilities, with furniture, with a bathroom, with walls, ceilings and floor, with staging, with everything needed so that you get a ready-made real estate business that is looked after and under control.',
     prices: '23 000$ Studio\n26 000$ 1+1 Two-room\n29 000$ 1+2 Three-room',
     order: 'Order',
-    receiveTitle: 'We receive 🤝',
-    doTitle: 'We do 🙌',
-    deliverTitle: 'We deliver 🤲',
+    receiveTitle: 'We receive',
+    receiveIcon: '🤝',
+    doTitle: 'We do',
+    doIcon: '🙌',
+    deliverTitle: 'We deliver',
+    deliverIcon: '🤲',
     pricesTitle: 'Prices',
+    pricesIcon: '💰',
   },
   he: {
     title: 'הפכו דירה ריקה בטביליסי \nלעסק רווחי 💸',
     before: '(לפני)',
     after: '(אחרי)',
     receive: 'דירה ריקה, בלי קירות, בלי חדר רחצה, בלי ריהוט, בלי תקרה ורצפה, בלי חברת ניהול, בלי אפשרות לכסות משכנתא מתשלום שכירות, בלי דברים בסיסיים לחיים, בלי סטייג\'ינג. סתם קופסה ריקה.',
-    stagingTitle: 'מה כולל סטייג\'ינג ⬇️',
+    stagingTitle: 'מה כולל סטייג\'ינג',
+    stagingIcon: '⬇️',
     deliver: 'עסק נדל"ן מוכן עם חברת ניהול שתמצא לקוחות, תשכיר את הדירה, תעקוב אחר תשלום בזמן של כל חשבונות השירות, עם ריהוט, עם חדר רחצה, עם קירות תקרות ורצפה, עם סטייג\'ינג, עם כל מה שצריך כדי שתקבלו עסק נדל"ן מוכן שמנוהל ונמצא תחת שליטה.',
     prices: '23 000$ סטודיו\n26 000$ 1+1 דירה עם שני חדרים\n29 000$ 1+2 דירה עם שלושה חדרים',
     order: 'להזמין',
-    receiveTitle: 'אנחנו מקבלים 🤝',
-    doTitle: 'אנחנו עושים 🙌',
-    deliverTitle: 'אנחנו מוסרים 🤲',
+    receiveTitle: 'אנחנו מקבלים',
+    receiveIcon: '🤝',
+    doTitle: 'אנחנו עושים',
+    doIcon: '🙌',
+    deliverTitle: 'אנחנו מוסרים',
+    deliverIcon: '🤲',
     pricesTitle: 'מחירים',
+    pricesIcon: '💰',
   },
 }
 
@@ -321,41 +348,40 @@ export default function RepairScreen({ lang }) {
   const staging = lang === 'ru' ? STAGING_RU : lang === 'en' ? STAGING_EN : STAGING_HE
   return (
     <div className="space-y-4">
-      <p className="whitespace-pre-line">{cfg.title}</p>
+      <h1 className="whitespace-pre-line text-2xl font-bold">{cfg.title}</h1>
       <ImageSection beforeLabel={cfg.before} afterLabel={cfg.after} />
 
-      <section>
-        <h2 className="font-semibold">{cfg.receiveTitle}</h2>
-        <p className="mt-1 whitespace-pre-line">{cfg.receive}</p>
-      </section>
+      <InfoCard icon={cfg.receiveIcon} title={cfg.receiveTitle} color="bg-emerald-500/20 text-emerald-800">
+        <p className="whitespace-pre-line">{cfg.receive}</p>
+      </InfoCard>
 
-      <section>
-        <h2 className="mt-4 font-semibold">{cfg.doTitle}</h2>
+      <InfoCard icon={cfg.doIcon} title={cfg.doTitle} color="bg-blue-500/20 text-blue-800">
         <ol className="list-decimal pl-4 space-y-1 mt-1">
           {works.map((w, i) => (
             <li key={i} className="whitespace-pre-line">{w}</li>
           ))}
         </ol>
-      </section>
+      </InfoCard>
 
-      <section>
-        <h2 className="mt-4 font-semibold whitespace-pre-line">{cfg.stagingTitle}</h2>
+      <InfoCard
+        icon={cfg.stagingIcon}
+        title={cfg.stagingTitle}
+        color="bg-yellow-500/20 text-yellow-800"
+      >
         <ol className="list-decimal pl-4 space-y-1 mt-1">
           {staging.map((s, i) => (
             <li key={i} className="whitespace-pre-line">{s}</li>
           ))}
         </ol>
-      </section>
+      </InfoCard>
 
-      <section>
-        <h2 className="mt-4 font-semibold">{cfg.deliverTitle}</h2>
-        <p className="mt-1 whitespace-pre-line">{cfg.deliver}</p>
-      </section>
+      <InfoCard icon={cfg.deliverIcon} title={cfg.deliverTitle} color="bg-purple-500/20 text-purple-800">
+        <p className="whitespace-pre-line">{cfg.deliver}</p>
+      </InfoCard>
 
-      <section>
-        <h2 className="mt-4 font-semibold">{cfg.pricesTitle}</h2>
-        <p className="mt-1 whitespace-pre-line">{cfg.prices}</p>
-      </section>
+      <InfoCard icon={cfg.pricesIcon} title={cfg.pricesTitle} color="bg-rose-500/20 text-rose-800">
+        <p className="whitespace-pre-line">{cfg.prices}</p>
+      </InfoCard>
 
       <button
         onClick={() => window.open('https://t.me/', '_blank')}
