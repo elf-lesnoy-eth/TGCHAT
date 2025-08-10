@@ -17,13 +17,19 @@ function ImageSection({ beforeLabel, afterLabel }) {
 
 function InfoCard({ icon, title, children }) {
   return (
-    <section className="rounded-xl p-4 border border-white bg-[#0E0E10]">
+    <section className="rounded-xl p-4 bg-[#0E0E10]">
       <h2 className="flex items-center gap-2 font-bold text-white text-[17px]">
         <span className="text-xl">{icon}</span>
         {title}
       </h2>
       <div className="mt-1 italic text-white text-[15px]">{children}</div>
     </section>
+  )
+}
+
+function Separator() {
+  return (
+    <div className="w-full h-px bg-gradient-to-r from-transparent via-white to-transparent" />
   )
 }
 
@@ -299,7 +305,7 @@ const CONTENT = {
     doIcon: '🙌',
     deliverTitle: 'Мы отдаем',
     deliverIcon: '🤲',
-    pricesTitle: 'цены',
+    pricesTitle: 'Цены',
     pricesIcon: '💰',
   },
   en: {
@@ -351,17 +357,23 @@ export default function RepairScreen({ lang }) {
       <h1 className="whitespace-pre-line text-2xl font-bold">{cfg.title}</h1>
       <ImageSection beforeLabel={cfg.before} afterLabel={cfg.after} />
 
+      <Separator />
+
       <InfoCard icon={cfg.receiveIcon} title={cfg.receiveTitle}>
         <p className="whitespace-pre-line">{cfg.receive}</p>
       </InfoCard>
 
+      <Separator />
+
       <InfoCard icon={cfg.doIcon} title={cfg.doTitle}>
-        <ol className="list-decimal pl-4 space-y-1 mt-1">
+        <ol className="list-decimal pl-4 space-y-2 mt-1">
           {works.map((w, i) => (
             <li key={i} className="whitespace-pre-line">{w}</li>
           ))}
         </ol>
       </InfoCard>
+
+      <Separator />
 
       <InfoCard
         icon={cfg.stagingIcon}
@@ -374,13 +386,29 @@ export default function RepairScreen({ lang }) {
         </ol>
       </InfoCard>
 
+      <Separator />
+
       <InfoCard icon={cfg.deliverIcon} title={cfg.deliverTitle}>
         <p className="whitespace-pre-line">{cfg.deliver}</p>
       </InfoCard>
 
+      <Separator />
+
       <InfoCard icon={cfg.pricesIcon} title={cfg.pricesTitle}>
-        <p className="whitespace-pre-line">{cfg.prices}</p>
+        <div className="flex justify-between mt-2">
+          {cfg.prices.split('\n').map((p, i) => (
+            <button
+              key={i}
+              onClick={() => window.open('https://t.me/leon_shavit', '_blank')}
+              className="flex-1 mx-1 rounded-xl bg-white text-black py-2 text-sm font-semibold"
+            >
+              {p}
+            </button>
+          ))}
+        </div>
       </InfoCard>
+
+      <Separator />
 
       <button
         onClick={() => window.open('https://t.me/leon_shavit', '_blank')}
