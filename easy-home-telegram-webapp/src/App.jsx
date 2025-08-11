@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import RepairScreen from './screens/RepairScreen'
+import ListingsPage from './screens/ListingsPage'
+import ListingDetail from './screens/ListingDetail'
 
 const CONFIG = {
   appName: 'Easy Home',
@@ -9,7 +11,7 @@ const CONFIG = {
     { id: 'new', title: 'Новые\nобъекты' },
     { id: 'repair', title: 'Ремонт' },
     { id: 'staging', title: 'Стейджин' },
-    { id: 'sale', title: 'Квартиры\nна продажу' },
+    { id: 'apartments_sale', title: 'Квартиры\nна продажу' },
   ],
 }
 
@@ -69,6 +71,7 @@ export default function App() {
   const [route, setRoute] = useState('home')
   const [income, setIncome] = useState(0)
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'ru')
+  const [selectedListing, setSelectedListing] = useState(null)
 
   useEffect(() => {
     try {
@@ -107,7 +110,7 @@ export default function App() {
       ) : route === 'language' ? (
         <LanguageScreen t={t} onPick={(l)=>{ setLang(l); backHome() }} back={backHome} />
       ) : (
-        <InnerScreen route={route} back={backHome} t={t} lang={lang} />
+        <InnerScreen route={route} back={backHome} t={t} lang={lang} selectedListing={selectedListing} setSelectedListing={setSelectedListing} setRoute={setRoute} />
       )}
     </div>
   )
@@ -163,12 +166,18 @@ function HomeScreen({ income, setIncome, go, t }) {
   )
 }
 
-function InnerScreen({ route, back, t, lang }) {
+function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelectedListing }) {
   const titles = useMemo(() => {
     const tmap = { payouts: t('payouts'), stats: t('stats'), terms: t('terms'), contract: t('contract'), language: t('language') }
     CONFIG.cards.forEach((c) => (tmap[c.id] = c.title.replace(/\n/g, ' ')))
     return tmap
   }, [t])
+
+  if (route === 'apartments_sale_detail') {
+    return (
+      <ListingDetail item={selectedListing} onBack={() => setRoute('apartments_sale')} />
+    )
+  }
 
   return (
     <div className="px-4 pb-24">
@@ -177,13 +186,14 @@ function InnerScreen({ route, back, t, lang }) {
       <div className="text-2xl font-semibold mb-2">{titles[route] || t('section')}</div>
       {route === 'repair' ? (
         <RepairScreen lang={lang} />
+      ) : route === 'apartments_sale' ? (
+        <ListingsPage onOpen={(item) => { setSelectedListing(item); setRoute('apartments_sale_detail'); }} />
       ) : (
         <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
       )}
     </div>
   )
 }
-
 function LanguageScreen({ t, onPick, back }) {
   return (
     <div className="px-4 pb-24">
