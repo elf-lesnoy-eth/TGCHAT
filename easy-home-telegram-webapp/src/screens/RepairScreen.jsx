@@ -111,6 +111,32 @@ const WORKS_HE = [
   `ניהול הדירה שלכם\nחברת הניהול שלנו תנהל את דירתכם ותשמור על שלמותה.`,
 ]
 
+const WORKS_ES = [
+  `Instalación de tubos de drenaje\nPara los aires acondicionados. Se realiza en la etapa de obra gris para no comprometer la integridad de las paredes más adelante.`,
+  `Tendido de cable de internet de fibra óptica\nEn un conducto corrugado para una apariencia más presentable del apartamento y una conexión inicial a internet más rápida.`,
+  `Instalación de fontanería\nMezcladores para el calentador, fregaderos en el baño y la cocina.`,
+  `Instalación de ventilación\nEn el baño.`,
+  `Instalación de dispositivos eléctricos\nEnchufes, interruptores y disyuntores en todas las habitaciones.`,
+  `Trabajos de azulejería y fontanería en el baño\nColocación de azulejos, instalación del inodoro, lavabo, sifones, grifos, montaje de cabina de ducha de vidrio templado, umbral de granito, aplicación de pintura de silicona en el hueco, sellado, aplicación de Calmatron para la protección contra fugas.`,
+  `Instalación del calentador de agua\nPara agua caliente.`,
+  `Instalación de lavandería y calefacción\nInstalación de lavadora y calefacción para el dormitorio.`,
+  `Trabajos de pintura\nImprimación y pintura de todas las paredes con pintura blanca.`,
+  `Instalación de laminado\nLaminado y rodapiés en todas las habitaciones.`,
+  `Instalación de puertas interiores\nCompra, instalación y ajuste.`,
+  `Instalación de techo tensado (Barrisol)\nCon focos LED y esquinas de techo.`,
+  `Instalación de aires acondicionados – compra e instalación.`,
+  `Conexión a internet\nInstalación del cuadro de internet, control de conexión y suscripciones.`,
+  `Electricidad e iluminación\nCompra e instalación de iluminación en todas las habitaciones, enchufes e interruptores.`,
+  `Instalación de una manija inteligente en la puerta principal\nSe abre con tarjeta, código, huella dactilar y llave.`,
+  `Pedido e instalación de la cocina\nCon campana, refrigerador, placa de inducción, más instalación de salpicadero con iluminación por sensor.`,
+  `Amueblamiento del apartamento\nInstalación de cama en el dormitorio, sofá en la sala de estar, mesa y sillas para la cocina, armario, puf o perchero en la entrada, mesitas de noche en el dormitorio.`,
+  `Decoración y staging\nInstalación de cortinas, decoración, alfombras, cuchillos, tenedores y otros accesorios para una vida cómoda en el apartamento.`,
+  `Comprobación final de todos los sistemas\nCalentadores, aires acondicionados, electricidad e internet.`,
+  `Preparación para los clientes\nLimpieza en 2 etapas, después de la reforma y antes de la mudanza.`,
+  `Alquiler de su apartamento\nNos encargamos de alquilar su apartamento, venimos a abrir las puertas y mostrar el apartamento a los clientes, los clientes pasarán nuestro control de acceso.`,
+  `Gestión de su apartamento\nNuestra empresa administradora gestionará su apartamento y controlará su conservación.`,
+]
+
 const STAGING_RU = [
   'Микроволновка – 1',
   'Духовка – 1',
@@ -288,6 +314,65 @@ const STAGING_HE = [
   'עריכת שולחן ל-2-4 אנשים',
 ]
 
+const STAGING_ES = [
+  'Microondas – 1',
+  'Horno – 1',
+  'Hervidor – 1',
+  'Olla – 1',
+  'Sartén – 1',
+  'Frutero – 1',
+  'Platos grandes – 4',
+  'Platos pequeños – 4',
+  'Platos hondos – 2',
+  'Ensaladera – 1',
+  'Tazas con plato para café/té – 2',
+  'Vasos – 4',
+  'Copas de vino – 4',
+  'Tabla de cortar – 1',
+  'Juego de utensilios de cocina – 1',
+  'Juego de cuchillos de cocina – 1',
+  'Cuchillos para mantequilla – 4',
+  'Tenedores – 4',
+  'Cucharas – 4',
+  'Cucharillas – 4',
+  'Té, café, azúcar – 1',
+  'Sacacorchos – 1',
+  'Toallas de cocina – 4',
+  'Esponja para platos – 1',
+  'Cubo de basura – 1',
+  'Sofá cama – 1',
+  'Alfombrilla – 1',
+  'Cortinas + instalación (para todas las ventanas) – 1',
+  'Jabonera para el lavabo – 1',
+  'Dispensador de jabón líquido – 1',
+  'Vaso para cepillos de dientes – 1',
+  'Jabón, champú – 2',
+  'Cortina de ducha – 1',
+  'Toallas de mano – 2',
+  'Toallas de pies – 2',
+  'Toallas grandes para el cuerpo – 2',
+  'Secador de pelo – 1',
+  'Cubo para baño – 1',
+  'Cepillo de baño – 1',
+  'Papel higiénico – 2',
+  'Tendedero – 1',
+  'Tabla de planchar – 1',
+  'Plancha – 1',
+  'Aspiradora – 1',
+  'Mopa – 1',
+  'Ropa de cama – 2',
+  'Almohadas – 2',
+  'Manta – 1',
+  'Perchas – 8',
+  'Televisor con soporte + instalación.',
+  'Router + instalación + un mes de internet – 1',
+  'Sillas de balcón – 2',
+  'Mesa de balcón + montaje – 1',
+  'Selección de colores base y de contraste, pintura de una pared de acento',
+  'Alfombra – 1',
+  'Montaje de mesa para 2-4 personas',
+]
+
 const CONTENT = {
   ru: {
     title: 'Превратите пустую квартиру в тбилиси \nв прибыльный бизнес 💸',
@@ -346,12 +431,31 @@ const CONTENT = {
     pricesTitle: 'מחירים',
     pricesIcon: '💰',
   },
+  es: {
+    title: 'Convierte un apartamento vacío en Tbilisi \nen un negocio rentable 💸',
+    before: '(antes)',
+    after: '(después)',
+    receive: 'Un apartamento vacío, sin paredes, sin baño, sin muebles, sin techo ni suelo, sin empresa gestora, sin posibilidad de cubrir la hipoteca con el alquiler, sin artículos esenciales para vivir, sin staging. Solo una caja vacía.',
+    stagingTitle: 'Qué incluye\nel staging',
+    stagingIcon: '⬇️',
+    deliver: 'Un negocio inmobiliario listo con una empresa gestora que encontrará clientes, alquilará el apartamento, controlará el pago puntual de todos los servicios, con muebles, con baño, con paredes, techos y suelo, con staging, con todo lo necesario para que obtenga un negocio inmobiliario listo que está vigilado y bajo control.',
+    prices: '23 000$ Estudio\n26 000$ 1+1 Dos habitaciones\n29 000$ 1+2 Tres habitaciones',
+    order: 'Solicitar',
+    receiveTitle: 'Recibimos',
+    receiveIcon: '🤝',
+    doTitle: 'Hacemos',
+    doIcon: '🙌',
+    deliverTitle: 'Entregamos',
+    deliverIcon: '🤲',
+    pricesTitle: 'Precios',
+    pricesIcon: '💰',
+  },
 }
 
 export default function RepairScreen({ lang }) {
   const cfg = CONTENT[lang] || CONTENT.ru
-  const works = lang === 'ru' ? WORKS_RU : lang === 'en' ? WORKS_EN : WORKS_HE
-  const staging = lang === 'ru' ? STAGING_RU : lang === 'en' ? STAGING_EN : STAGING_HE
+  const works = lang === 'ru' ? WORKS_RU : lang === 'en' ? WORKS_EN : lang === 'he' ? WORKS_HE : WORKS_ES
+  const staging = lang === 'ru' ? STAGING_RU : lang === 'en' ? STAGING_EN : lang === 'he' ? STAGING_HE : STAGING_ES
   return (
     <div className="space-y-4">
       <h1 className="whitespace-pre-line text-2xl font-bold">{cfg.title}</h1>
