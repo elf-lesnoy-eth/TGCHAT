@@ -1,7 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import RepairScreen from './screens/RepairScreen'
-import ListingsPage from '@/pages/ListingsPage'
-import ListingDetail from '@/pages/ListingDetail'
 
 const CONFIG = {
   appName: 'Easy Home',
@@ -11,7 +9,7 @@ const CONFIG = {
     { id: 'new', title: 'Новые\nобъекты' },
     { id: 'repair', title: 'Ремонт' },
     { id: 'staging', title: 'Стейджин' },
-    { id: 'apartments_sale', title: 'Квартиры\nна продажу' },
+    { id: 'sale', title: 'Квартиры\nна продажу' },
   ],
 }
 
@@ -71,7 +69,6 @@ export default function App() {
   const [route, setRoute] = useState('home')
   const [income, setIncome] = useState(0)
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'ru')
-  const [selectedListing, setSelectedListing] = useState(null)
 
   useEffect(() => {
     try {
@@ -110,15 +107,7 @@ export default function App() {
       ) : route === 'language' ? (
         <LanguageScreen t={t} onPick={(l)=>{ setLang(l); backHome() }} back={backHome} />
       ) : (
-        <InnerScreen
-          route={route}
-          back={backHome}
-          t={t}
-          lang={lang}
-          setRoute={setRoute}
-          selectedListing={selectedListing}
-          setSelectedListing={setSelectedListing}
-        />
+        <InnerScreen route={route} back={backHome} t={t} lang={lang} />
       )}
     </div>
   )
@@ -174,7 +163,7 @@ function HomeScreen({ income, setIncome, go, t }) {
   )
 }
 
-function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelectedListing }) {
+function InnerScreen({ route, back, t, lang }) {
   const titles = useMemo(() => {
     const tmap = { payouts: t('payouts'), stats: t('stats'), terms: t('terms'), contract: t('contract'), language: t('language') }
     CONFIG.cards.forEach((c) => (tmap[c.id] = c.title.replace(/\n/g, ' ')))
@@ -183,21 +172,13 @@ function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelec
 
   return (
     <div className="px-4 pb-24">
-      {route === 'apartments_sale_detail' ? (
-        <ListingDetail item={selectedListing} onBack={() => setRoute('apartments_sale')} />
-      ) : (
-        <>
-          <button onClick={back} className="mt-3 mb-4 inline-flex items-center gap-2 text-sm text-white/80">{t('back')}</button>
+      <button onClick={back} className="mt-3 mb-4 inline-flex items-center gap-2 text-sm text-white/80">{t('back')}</button>
 
-          <div className="text-2xl font-semibold mb-2">{titles[route] || t('section')}</div>
-          {route === 'repair' ? (
-            <RepairScreen lang={lang} />
-          ) : route === 'apartments_sale' ? (
-            <ListingsPage onOpen={(item) => { setSelectedListing(item); setRoute('apartments_sale_detail') }} />
-          ) : (
-            <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
-          )}
-        </>
+      <div className="text-2xl font-semibold mb-2">{titles[route] || t('section')}</div>
+      {route === 'repair' ? (
+        <RepairScreen lang={lang} />
+      ) : (
+        <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
       )}
     </div>
   )
