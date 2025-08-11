@@ -32,7 +32,6 @@ const I18N = {
     lang_ru: 'Русский',
     lang_en: 'Английский',
     lang_he: 'Иврит',
-    lang_es: 'Испанский',
   },
   en: {
     payouts: 'Payouts',
@@ -48,7 +47,6 @@ const I18N = {
     lang_ru: 'Russian',
     lang_en: 'English',
     lang_he: 'Hebrew',
-    lang_es: 'Spanish',
   },
   he: {
     payouts: 'תשלומים',
@@ -64,23 +62,6 @@ const I18N = {
     lang_ru: 'רוסית',
     lang_en: 'אנגלית',
     lang_he: 'עברית',
-    lang_es: 'ספרדית',
-  },
-  es: {
-    payouts: 'Pagos',
-    stats: 'Estadísticas',
-    payment: 'Pago',
-    terms: 'Términos',
-    contract: 'Contrato',
-    language: 'Idioma',
-    incomeTitle: 'Su ingreso promedio anual',
-    back: '← Atrás',
-    section: 'Sección',
-    languageTitle: 'Elige idioma',
-    lang_ru: 'Ruso',
-    lang_en: 'Inglés',
-    lang_he: 'Hebreo',
-    lang_es: 'Español',
   },
 }
 
@@ -231,7 +212,6 @@ function LanguageScreen({ t, onPick, back }) {
         <button onClick={() => onPick('ru')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_ru')}</button>
         <button onClick={() => onPick('en')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_en')}</button>
         <button onClick={() => onPick('he')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_he')}</button>
-        <button onClick={() => onPick('es')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_es')}</button>
       </div>
     </div>
   )
