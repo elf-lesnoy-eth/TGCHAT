@@ -8,8 +8,8 @@ const CONFIG = {
   badgeIcon: '🚀',
   currency: '$',
   cards: [
-    { id: 'repair', title: 'Ремонт', gradient: 'bg-gradient-to-br from-amber-400/20 to-yellow-300/10' },
-    { id: 'apartments_sale', title: 'Квартиры\nна продажу', gradient: 'bg-gradient-to-br from-blue-500/20 to-cyan-400/10' },
+    { id: 'repair', titleKey: 'repairCardTitle', gradient: 'bg-gradient-to-br from-amber-400/20 to-yellow-300/10' },
+    { id: 'apartments_sale', titleKey: 'apartmentsSaleCardTitle', gradient: 'bg-gradient-to-br from-blue-500/20 to-cyan-400/10' },
   ],
 }
 
@@ -20,7 +20,9 @@ const I18N = {
     stats: 'Статистика',
     terms: 'Условия',
     contract: 'Контракт',
-    incomeTitle: 'Ваш частый доход за год',
+    incomeTitle: 'Ваш чистый доход за год',
+    repairCardTitle: 'Преврати пустую квартиру в прибыльный бизнес',
+    apartmentsSaleCardTitle: 'Купить квартиру в Тбилиси',
     back: '← Назад',
     section: 'Раздел',
   },
@@ -28,7 +30,9 @@ const I18N = {
     stats: 'Stats',
     terms: 'Terms',
     contract: 'Contract',
-    incomeTitle: 'Your average yearly income',
+    incomeTitle: 'Your net yearly income',
+    repairCardTitle: 'Turn an empty apartment into a profitable business',
+    apartmentsSaleCardTitle: 'Buy an apartment in Tbilisi',
     back: '← Back',
     section: 'Section',
   },
@@ -36,7 +40,9 @@ const I18N = {
     stats: 'סטטיסטיקה',
     terms: 'תנאים',
     contract: 'חוזה',
-    incomeTitle: 'ההכנסה הממוצעת השנתית שלך',
+    incomeTitle: 'ההכנסה השנתית נטו שלך',
+    repairCardTitle: 'הפוך דירה ריקה לעסק רווחי',
+    apartmentsSaleCardTitle: 'לקנות דירה בטביליסי',
     back: '← חזרה',
     section: 'מדור',
   },
@@ -129,11 +135,11 @@ function HomeScreen({ income, setIncome, go, t }) {
             key={c.id}
             onClick={go(c.id)}
             className={[
-              'aspect-[1.1] rounded-xl p-3 text-left shadow-md border border-white/5',
+              'aspect-[1.1] rounded-xl p-3 flex items-center justify-center text-center shadow-md border border-white/5',
               c.gradient,
             ].join(' ')}
           >
-            <div className="whitespace-pre-line font-semibold leading-tight text-[13px]">{c.title}</div>
+            <div className="font-semibold leading-tight text-[13px]">{t(c.titleKey)}</div>
           </button>
         ))}
       </div>
@@ -146,7 +152,7 @@ function HomeScreen({ income, setIncome, go, t }) {
 function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelectedListing }) {
   const titles = useMemo(() => {
     const tmap = { stats: t('stats'), terms: t('terms'), contract: t('contract') }
-    CONFIG.cards.forEach((c) => (tmap[c.id] = c.title.replace(/\n/g, ' ')))
+    CONFIG.cards.forEach((c) => (tmap[c.id] = t(c.titleKey).replace(/\n/g, ' ')))
     return tmap
   }, [t])
 
