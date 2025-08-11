@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import RepairScreen from './screens/RepairScreen'
 import ListingsPage from './screens/ListingsPage'
 import ListingDetail from './screens/ListingDetail'
+import { useNetIncome } from './hooks/useNetIncome'
 
 const CONFIG = {
   appName: 'Easy Home',
@@ -52,7 +53,6 @@ const tg = typeof window !== 'undefined' && window.Telegram ? window.Telegram.We
 
 export default function App() {
   const [route, setRoute] = useState('home')
-  const [income, setIncome] = useState(0)
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'ru')
   const [selectedListing, setSelectedListing] = useState(null)
 
@@ -94,7 +94,7 @@ export default function App() {
       </div>
 
       {route === 'home' ? (
-        <HomeScreen income={income} setIncome={setIncome} go={go} t={t} />
+        <HomeScreen go={go} t={t} />
       ) : (
         <InnerScreen route={route} back={backHome} t={t} lang={lang} selectedListing={selectedListing} setSelectedListing={setSelectedListing} setRoute={setRoute} />
       )}
@@ -102,7 +102,8 @@ export default function App() {
   )
 }
 
-function HomeScreen({ income, setIncome, go, t }) {
+function HomeScreen({ go, t }) {
+  const { value, loading } = useNetIncome()
   return (
     <div className="px-4 pb-24">
       {/* Блок дохода */}
@@ -111,7 +112,9 @@ function HomeScreen({ income, setIncome, go, t }) {
           <div className="text-[22px] font-semibold">{t('incomeTitle')}</div>
         </div>
         <div className="px-4 pb-3">
-          <div className="text-5xl font-bold tracking-tight">{income}{CONFIG.currency}</div>
+          <div className="text-5xl font-bold tracking-tight">
+            {loading ? '—' : `${CONFIG.currency}${value.toLocaleString()}`}
+          </div>
         </div>
       </div>
 
