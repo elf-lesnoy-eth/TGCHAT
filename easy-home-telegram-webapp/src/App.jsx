@@ -8,60 +8,37 @@ const CONFIG = {
   badgeIcon: '🚀',
   currency: '$',
   cards: [
-    { id: 'new', title: 'Новые\nобъекты' },
-    { id: 'repair', title: 'Ремонт' },
-    { id: 'staging', title: 'Стейджин' },
-    { id: 'apartments_sale', title: 'Квартиры\nна продажу' },
+    { id: 'repair', title: 'Ремонт', gradient: 'bg-gradient-to-br from-amber-400/20 to-yellow-300/10' },
+    { id: 'apartments_sale', title: 'Квартиры\nна продажу', gradient: 'bg-gradient-to-br from-blue-500/20 to-cyan-400/10' },
   ],
 }
 
-const QUICK_IDS = ['payouts','stats','payment','terms','contract','language']
+const QUICK_IDS = ['stats','terms','contract']
 
 const I18N = {
   ru: {
-    payouts: 'Выплаты',
     stats: 'Статистика',
-    payment: 'Оплата',
     terms: 'Условия',
     contract: 'Контракт',
-    language: 'Язык',
     incomeTitle: 'Ваш частый доход за год',
     back: '← Назад',
     section: 'Раздел',
-    languageTitle: 'Выберите язык',
-    lang_ru: 'Русский',
-    lang_en: 'Английский',
-    lang_he: 'Иврит',
   },
   en: {
-    payouts: 'Payouts',
     stats: 'Stats',
-    payment: 'Pay',
     terms: 'Terms',
     contract: 'Contract',
-    language: 'Language',
     incomeTitle: 'Your average yearly income',
     back: '← Back',
     section: 'Section',
-    languageTitle: 'Choose language',
-    lang_ru: 'Russian',
-    lang_en: 'English',
-    lang_he: 'Hebrew',
   },
   he: {
-    payouts: 'תשלומים',
     stats: 'סטטיסטיקה',
-    payment: 'תשלום',
     terms: 'תנאים',
     contract: 'חוזה',
-    language: 'שפה',
     incomeTitle: 'ההכנסה הממוצעת השנתית שלך',
     back: '← חזרה',
     section: 'מדור',
-    languageTitle: 'בחר שפה',
-    lang_ru: 'רוסית',
-    lang_en: 'אנגלית',
-    lang_he: 'עברית',
   },
 }
 
@@ -98,17 +75,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-[#0E0E10] text-white font-sans">
-      <div className="sticky top-0 z-10 flex items-center gap-3 px-4 py-3 bg-[#0E0E10]/95 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-[#0E0E10]/95 backdrop-blur">
         <div className="flex items-center gap-2">
           <span className="text-xl">{CONFIG.badgeIcon}</span>
           <div className="text-lg font-semibold">{CONFIG.appName}</div>
+        </div>
+        <div className="flex items-center gap-2 text-xl">
+          <button onClick={() => setLang('ru')}>🇷🇺</button>
+          <button onClick={() => setLang('en')}>🇬🇧</button>
+          <button onClick={() => setLang('he')}>🇮🇱</button>
         </div>
       </div>
 
       {route === 'home' ? (
         <HomeScreen income={income} setIncome={setIncome} go={go} t={t} />
-      ) : route === 'language' ? (
-        <LanguageScreen t={t} onPick={(l)=>{ setLang(l); backHome() }} back={backHome} />
       ) : (
         <InnerScreen route={route} back={backHome} t={t} lang={lang} selectedListing={selectedListing} setSelectedListing={setSelectedListing} setRoute={setRoute} />
       )}
@@ -134,7 +114,7 @@ function HomeScreen({ income, setIncome, go, t }) {
         {QUICK_IDS.map((id) => (
           <button
             key={id}
-            onClick={() => (id === 'payment' ? window.open('https://tbconline.ge/MB/TT/GE62TB7286445061200004', '_blank') : go(id)())}
+            onClick={go(id)}
             className="rounded-2xl bg-white/5 border border-white/10 py-5 text-center font-semibold"
           >
             {t(id)}
@@ -142,18 +122,15 @@ function HomeScreen({ income, setIncome, go, t }) {
         ))}
       </div>
 
-      {/* 4 плашки опущены в самый низ */}
+      {/* Плашки с разделами */}
       <div className="grid grid-cols-2 gap-3 mt-6">
-        {CONFIG.cards.map((c, i) => (
+        {CONFIG.cards.map((c) => (
           <button
             key={c.id}
             onClick={go(c.id)}
             className={[
               'aspect-[1.1] rounded-xl p-3 text-left shadow-md border border-white/5',
-              i === 0 && 'bg-gradient-to-br from-sky-500/15 to-sky-300/10',
-              i === 1 && 'bg-gradient-to-br from-amber-400/20 to-yellow-300/10',
-              i === 2 && 'bg-gradient-to-br from-fuchsia-500/20 to-purple-400/10',
-              i === 3 && 'bg-gradient-to-br from-blue-500/20 to-cyan-400/10',
+              c.gradient,
             ].join(' ')}
           >
             <div className="whitespace-pre-line font-semibold leading-tight text-[13px]">{c.title}</div>
@@ -168,7 +145,7 @@ function HomeScreen({ income, setIncome, go, t }) {
 
 function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelectedListing }) {
   const titles = useMemo(() => {
-    const tmap = { payouts: t('payouts'), stats: t('stats'), terms: t('terms'), contract: t('contract'), language: t('language') }
+    const tmap = { stats: t('stats'), terms: t('terms'), contract: t('contract') }
     CONFIG.cards.forEach((c) => (tmap[c.id] = c.title.replace(/\n/g, ' ')))
     return tmap
   }, [t])
@@ -191,19 +168,6 @@ function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelec
       ) : (
         <div className="text-white/70 mb-4">Здесь будет ваш контент. Напишите, что должно быть на этом экране.</div>
       )}
-    </div>
-  )
-}
-function LanguageScreen({ t, onPick, back }) {
-  return (
-    <div className="px-4 pb-24">
-      <button onClick={back} className="mt-3 mb-4 inline-flex items-center gap-2 text-sm text-white/80">{t('back')}</button>
-      <div className="text-2xl font-semibold mb-3">{t('languageTitle')}</div>
-      <div className="grid grid-cols-1 gap-3">
-        <button onClick={() => onPick('ru')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_ru')}</button>
-        <button onClick={() => onPick('en')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_en')}</button>
-        <button onClick={() => onPick('he')} className="rounded-2xl bg-white text-black font-semibold py-3 px-4 text-left">{t('lang_he')}</button>
-      </div>
     </div>
   )
 }
