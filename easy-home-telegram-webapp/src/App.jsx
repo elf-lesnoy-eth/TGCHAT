@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import RepairScreen from './screens/RepairScreen'
-import ListingsPage from './screens/ListingsPage'
-import ListingDetail from './screens/ListingDetail'
+import ListingsPage from '@/pages/ListingsPage'
+import ListingDetail from '@/pages/ListingDetail'
 
 const CONFIG = {
   appName: 'Easy Home',
@@ -184,7 +184,7 @@ function InnerScreen({ route, back, t, lang, setRoute, selectedListing, setSelec
   return (
     <div className="px-4 pb-24">
       {route === 'apartments_sale_detail' ? (
-        <ListingDetail item={selectedListing} onBack={() => setRoute('apartments_sale')} t={t} />
+        <ListingDetail item={selectedListing} onBack={() => setRoute('apartments_sale')} />
       ) : (
         <>
           <button onClick={back} className="mt-3 mb-4 inline-flex items-center gap-2 text-sm text-white/80">{t('back')}</button>
