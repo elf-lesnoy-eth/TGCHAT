@@ -1,34 +1,59 @@
-export async function getNetIncome() {
-  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTJMucwthLrL_6GLDUUMBJymZEsqZ79nAjQ1eAW7oPU53RYFyh1ocl2Xl0SqUKjBWNaVQ0TlaJqRHRz/pub?gid=746452148&single=true&output=csv";
-  if (!url) {
-    throw new Error('Missing SHEETS_CSV_URL');
-  }
+// lib/sheets.js
 
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch CSV: ${response.status} ${response.statusText}`);
-  }
-
-  const text = await response.text();
-  const lines = text.trim().split(/\r?\n/);
-  if (lines.length === 0) return 0;
-
-  const header = lines[0].split(',').map((h) => h.trim().toLowerCase());
-  const amountIndex = header.indexOf('amount');
-  if (amountIndex === -1) return 0;
-
-  let total = 0;
-  for (let i = 1; i < lines.length; i++) {
-    const cells = lines[i].split(',');
-    const value = cells[amountIndex];
-    if (value != null && value.trim() !== '') {
-      const num = Number(value.replace(/[^\d.-]/g, ''));
-      if (Number.isFinite(num)) {
-        total += num;
-      }
+// Парсим CSV с поддержкой кавычек и запятых внутри значений
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; continue; }
+      if (ch === '"') { inQuotes = false; continue; }
+      cell += ch;
+    } else {
+      if (ch === '"') { inQuotes = true; continue; }
+      if (ch === ',') { row.push(cell); cell = ''; continue; }
+      if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; continue; }
+      if (ch === '\r') continue;
+      cell += ch;
     }
   }
-
-  return total;
+  row.push(cell);
+  rows.push(row);
+  return rows;
 }
 
+// Приводим строку к числу: 1 234,56 / 1,234.56 / $1234 → 1234.56
+function toNumber(v) {
+  if (v == null) return 0;
+  let s = String(v).trim();
+  if (!s) return 0;
+  s = s.replace(/\u00A0/g, '');        // неразрывные пробелы
+  s = s.replace(/[ $€£₽]/g, '');       // валюты/пробелы
+  if (s.includes(',') && s.includes('.')) s = s.replace(/,/g, '');
+  else if (s.includes(',') && !s.includes('.')) s = s.replace(/,/g, '.');
+  s = s.replace(/\s/g, '');
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** Сумма по колонке `amount` из опубликованного CSV Google Sheets */
+export async function getNetIncome(csvUrl) {
+  const res = await fetch(csvUrl, { cache: 'no-store' }); // нужен Node 18+
+  if (!res.ok) throw new Error(`CSV fetch failed: ${res.status} ${res.statusText}`);
+  const text = await res.text();
+  const rows = parseCSV(text);
+  if (!rows.length) return 0;
+
+  const header = rows[0].map(h => String(h || '').trim().toLowerCase());
+  const amountIdx = header.indexOf('amount');
+  if (amountIdx === -1) throw new Error('Column "amount" not found');
+
+  let sum = 0;
+  for (let r = 1; r < rows.length; r++) {
+    const cell = rows[r]?.[amountIdx];
+    if (cell == null || String(cell).trim() === '') continue;
+    sum += toNumber(cell);
+  }
+  return sum;
+}
