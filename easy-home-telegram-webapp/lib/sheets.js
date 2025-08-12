@@ -1,5 +1,5 @@
 export async function getNetIncome() {
-  const url = process.env.SHEETS_CSV_URL;
+  const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTJMucwthLrL_6GLDUUMBJymZEsqZ79nAjQ1eAW7oPU53RYFyh1ocl2Xl0SqUKjBWNaVQ0TlaJqRHRz/pub?gid=746452148&single=true&output=csv";
   if (!url) {
     throw new Error('Missing SHEETS_CSV_URL');
   }
