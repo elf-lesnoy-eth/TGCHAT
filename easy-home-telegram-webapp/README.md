@@ -18,3 +18,13 @@ npm run preview
 2. В BotFather задайте ссылку на Web App:
    - `/newapp` или через `/setdomain` и меню.
 3. SDK Telegram уже подключён в `index.html` — `https://telegram.org/js/telegram-web-app.js`.
+
+## Сервер и данные
+Для расчёта дохода сервер читает публичную таблицу Google Sheets в формате CSV.
+Укажите ссылку на таблицу в переменной окружения `SHEETS_CSV_URL` и запустите API:
+
+```bash
+SHEETS_CSV_URL="https://docs.google.com/spreadsheets/d/e/.../output=csv" npm run server
+```
+
+После запуска сумма по колонке `amount` будет доступна по маршруту `/api/net-income`.
